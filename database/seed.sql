@@ -1,4 +1,4 @@
--- Data awal: kriteria, skala, perbandingan contoh, dan 96 bug
+-- Data awal: kriteria, skala, perbandingan contoh, dan 101 bug (96 dari data olahan + 5 temuan review kode)
 -- Sumber: Pendukung/data_bug_olahan_ahp.xlsx (lembar Data Olahan dan Pedoman)
 -- Jalankan SETELAH schema.sql: mysql -u root ahp_bug_priority < database/seed.sql
 USE ahp_bug_priority;
@@ -132,7 +132,13 @@ INSERT INTO bug (id, kode, judul, status, prioritas_asal) VALUES
 (93, 'B093', 'Tes tier mengasumsikan tabel konfigurasi tier kosong', 'SELESAI', NULL),
 (94, 'B094', 'Uji e2e tanpa DISTINCT menghasilkan kegagalan palsu', 'SELESAI', NULL),
 (95, 'B095', 'Verifikator uji banjir salah melaporkan tabel dimensi', 'SELESAI', NULL),
-(96, 'B096', 'Rekonsiliasi membaca tanpa FINAL', 'SELESAI', NULL);
+(96, 'B096', 'Rekonsiliasi membaca tanpa FINAL', 'SELESAI', NULL),
+-- Temuan review kode possynchttp (operation-svc); belum diberi prioritas asal oleh tim
+(97, 'B097', 'Endpoint possync terbuka tanpa autentikasi bila secret kosong', 'BELUM', NULL),
+(98, 'B098', 'Kunci GET_LOCK nyangkut di pool bila RELEASE_LOCK gagal', 'BELUM', NULL),
+(99, 'B099', 'Jumlah needs_review jadi 0 setelah putaran timeout', 'BELUM', NULL),
+(100, 'B100', 'Cek status menyebabkan POST possync ditolak 409', 'BELUM', NULL),
+(101, 'B101', 'handlePending menelan error sehingga pending_count terlalu kecil', 'BELUM', NULL);
 
 INSERT INTO penilaian (bug_id, kriteria_id, skala_id) VALUES
 (1,1,1),(1,2,5),(1,3,10),(1,4,16),
@@ -230,4 +236,9 @@ INSERT INTO penilaian (bug_id, kriteria_id, skala_id) VALUES
 (93,1,3),(93,2,8),(93,3,14),(93,4,16),
 (94,1,3),(94,2,8),(94,3,12),(94,4,16),
 (95,1,3),(95,2,8),(95,3,12),(95,4,16),
-(96,1,3),(96,2,7),(96,3,11),(96,4,16);
+(96,1,3),(96,2,7),(96,3,11),(96,4,16),
+(97,1,1),(97,2,5),(97,3,13),(97,4,15),
+(98,1,2),(98,2,6),(98,3,13),(98,4,16),
+(99,1,3),(99,2,7),(99,3,12),(99,4,15),
+(100,1,3),(100,2,8),(100,3,13),(100,4,17),
+(101,1,4),(101,2,8),(101,3,13),(101,4,15);
