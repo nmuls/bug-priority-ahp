@@ -9,6 +9,7 @@ $menuItems = [
     'skala'        => ['skala.php', 'Skala Penilaian'],
     'perbandingan' => ['perbandingan.php', 'Perbandingan Kriteria'],
     'hasil'        => ['hasil.php', 'Hasil Prioritas'],
+    'analisis'     => ['analisis.php', 'Analisis Kode'],
 ];
 ?>
 <!doctype html>

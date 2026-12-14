@@ -234,6 +234,29 @@ details.calc summary { cursor: pointer; font-weight: 600; color: var(--primary);
 .login-box .field { margin-bottom: 14px; }
 .login-box .btn { width: 100%; justify-content: center; }
 
+/* ---------- Analisis kode ---------- */
+.code-input { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12.5px; min-height: 160px; }
+.code-view {
+    max-height: 640px; overflow: auto;
+    border: 1px solid var(--border); border-radius: 6px; background: #fbfcfd;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12.5px; line-height: 1.55;
+}
+.code-line { display: flex; white-space: pre; min-width: max-content; }
+.code-line .ln { position: sticky; left: 0; flex: 0 0 48px; text-align: right; padding-right: 8px; color: #9aa1ad; background: #f1f3f6; user-select: none; }
+.code-line .tag { flex: 0 0 64px; padding: 0 4px; }
+.code-line .tag b { display: inline-block; font-size: 10.5px; padding: 0 5px; border-radius: 4px; margin-right: 2px; font-family: system-ui, sans-serif; }
+.code-line .tag b.bug { background: var(--danger); color: #fff; }
+.code-line .tag b.kandidat { background: #d99a00; color: #fff; }
+.code-line code { background: none; padding: 0 8px 0 0; font-size: inherit; tab-size: 4; }
+.code-line.hl-bug { background: var(--danger-bg); }
+.code-line.hl-bug .ln { background: #f8d3cf; color: var(--danger); }
+.code-line.hl-kandidat { background: #fff6dc; }
+.code-line.hl-kandidat .ln { background: #fbe7ad; color: var(--warn); }
+.code-line:target { outline: 2px solid var(--primary); outline-offset: -2px; }
+.legend { display: inline-block; padding: 1px 8px; border-radius: 4px; margin-left: 6px; }
+.legend.hl-bug { background: var(--danger-bg); color: var(--danger); }
+.legend.hl-kandidat { background: #fff6dc; color: var(--warn); }
+
 @media print {
     .sidebar, .no-print, .btn, form.toolbar { display: none !important; }
     .content { padding: 0; }

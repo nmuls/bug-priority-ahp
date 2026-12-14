@@ -9,6 +9,7 @@ DROP TABLE IF EXISTS hasil_perhitungan;
 DROP TABLE IF EXISTS perhitungan_bobot;
 DROP TABLE IF EXISTS perhitungan;
 DROP TABLE IF EXISTS penilaian;
+DROP TABLE IF EXISTS bug_lokasi;
 DROP TABLE IF EXISTS bug;
 DROP TABLE IF EXISTS perbandingan_kriteria;
 DROP TABLE IF EXISTS skala;
@@ -66,6 +67,18 @@ CREATE TABLE bug (
   prioritas_asal ENUM('P0','P1','P2','P3') NULL,
   created_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at     TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- Letak bug di kode sumber. Hanya menyimpan nama berkas, nomor baris, dan potongan
+-- satu baris sebagai penanda; kode sumber utuh tidak pernah disimpan.
+CREATE TABLE bug_lokasi (
+  id          INT AUTO_INCREMENT PRIMARY KEY,
+  bug_id      INT NOT NULL,
+  berkas      VARCHAR(255) NOT NULL,
+  baris_awal  INT NOT NULL,
+  baris_akhir INT NOT NULL,
+  potongan    VARCHAR(255) NOT NULL,
+  CONSTRAINT fk_lok_bug FOREIGN KEY (bug_id) REFERENCES bug(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 -- Penilaian expert: nilai setiap bug pada setiap kriteria

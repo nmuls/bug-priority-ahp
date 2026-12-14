@@ -24,6 +24,13 @@ Jika user/password MySQL berbeda dari bawaan XAMPP (`root` tanpa password), ubah
 4. **Data Bug**: input bug dan nilainya pada setiap kriteria.
 5. **Hasil Prioritas**: skor setiap bug = Σ (bobot kriteria × nilai skala), diurutkan dari skor tertinggi.
    Halaman ini juga menampilkan rincian perhitungan, validasi terhadap prioritas asal P0–P3, dan riwayat perhitungan.
+6. **Analisis Kode**: unggah satu berkas kode (atau tempel potongannya). Sistem menyorot baris bug yang
+   sudah terdaftar beserta nilai kriteria, skor, dan peringkatnya, lalu mendeteksi kandidat bug baru dengan
+   pola sederhana (error diabaikan, error ditelan `continue`, secret dibandingkan tanpa cek kosong, catch kosong,
+   `context.Background()` di fungsi yang menerima `ctx`, penanda TODO/FIXME). Kandidat bisa langsung
+   disimpan sebagai bug dengan usulan nilai kriteria yang masih bisa diubah.
+   Isi berkas hanya diproses di memori dan **tidak disimpan**; database hanya menyimpan nama berkas,
+   nomor baris, dan satu baris penanda di tabel `bug_lokasi`.
 
 > Matriks perbandingan pada `seed.sql` adalah **nilai contoh** dari `data_bug_olahan_ahp.xlsx`,
 > bukan penilaian expert. Ganti lewat menu Perbandingan Kriteria setelah expert judgment diperoleh.
@@ -37,6 +44,13 @@ Jika user/password MySQL berbeda dari bawaan XAMPP (`root` tanpa password), ubah
 C:\xampp\php\php.exe tests\uji_ahp.php
 ```
 
+`tests/uji_analisis.php` menguji pencocokan lokasi bug dan aturan pola Analisis Kode memakai
+potongan kode Go buatan sendiri:
+
+```
+C:\xampp\php\php.exe tests\uji_analisis.php
+```
+
 ## Struktur
 
 ```
@@ -44,6 +58,7 @@ config/database.php     pengaturan koneksi database
 database/schema.sql     struktur tabel
 database/seed.sql       data awal
 includes/ahp.php        rumus AHP (tanpa database, dapat diuji terpisah)
+includes/analisis.php   pencocokan lokasi bug dan aturan pola (tanpa database)
 includes/bootstrap.php  sesi, koneksi, fungsi bantu, login
 includes/header.php     tata letak (sidebar)
 index.php               dashboard
@@ -52,7 +67,9 @@ skala.php               kelola skala penilaian
 perbandingan.php        perbandingan berpasangan dan uji konsistensi
 bug.php, bug_form.php   kelola data bug dan penilaiannya
 hasil.php               perhitungan, peringkat, validasi, riwayat
+analisis.php            unggah berkas kode dan tampilkan letak bug
 tests/uji_ahp.php       uji perhitungan AHP
+tests/uji_analisis.php  uji Analisis Kode
 ```
 
 ## Tabel database
@@ -64,6 +81,7 @@ tests/uji_ahp.php       uji perhitungan AHP
 | `skala` | skala penilaian tiap kriteria |
 | `perbandingan_kriteria` | nilai perbandingan berpasangan (segitiga atas matriks) |
 | `bug` | data alternatif bug |
+| `bug_lokasi` | letak bug di kode: nama berkas, baris awal–akhir, satu baris penanda |
 | `penilaian` | nilai setiap bug pada setiap kriteria |
 | `perhitungan` | header setiap proses perhitungan (λ maks, CI, CR) |
 | `perhitungan_bobot` | bobot kriteria yang dipakai pada perhitungan tersebut |

@@ -86,6 +86,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 if (!$bug) {
     $nextId = (int) db()->query('SELECT COALESCE(MAX(id), 0) + 1 FROM bug')->fetchColumn();
     $bug = ['kode' => sprintf('B%03d', $nextId), 'status' => 'BELUM'];
+    // isian awal dari menu Analisis Kode (tombol "Simpan sebagai bug")
+    foreach (['judul', 'deskripsi', 'lokasi'] as $f) {
+        if (isset($_GET[$f]) && is_string($_GET[$f])) {
+            $bug[$f] = mb_substr(trim($_GET[$f]), 0, $f === 'deskripsi' ? 2000 : 255);
+        }
+    }
+    if (isset($_GET['penilaian']) && is_array($_GET['penilaian'])) {
+        foreach ($_GET['penilaian'] as $kid => $sid) {
+            $penilaian[(int) $kid] = (int) $sid;
+        }
+    }
 }
 
 $judul = $id ? 'Ubah Bug ' . $bug['kode'] : 'Tambah Bug';
@@ -94,6 +105,9 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
+<?php if (!$id && isset($_GET['judul']) && $_SERVER['REQUEST_METHOD'] !== 'POST'): ?>
+    <div class="alert alert-info">Isian diambil dari hasil Analisis Kode. Periksa judul, deskripsi, dan nilai kriteria sebelum menyimpan.</div>
+<?php endif; ?>
 
 <form method="post">
     <?= csrf_field() ?>

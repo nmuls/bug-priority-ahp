@@ -274,3 +274,22 @@ INSERT INTO penilaian (bug_id, kriteria_id, skala_id) VALUES
 (113,1,3),(113,2,7),(113,3,11),(113,4,16),
 (114,1,3),(114,2,8),(114,3,13),(114,4,16),
 (115,1,4),(115,2,8),(115,3,11),(115,4,16);
+
+-- Letak bug di kode sumber, dipakai menu Analisis Kode untuk menyorot baris pada berkas yang diunggah.
+-- potongan = penanda satu baris yang semestinya ada di baris_awal; kode utuh tidak disimpan.
+INSERT INTO bug_lokasi (bug_id, berkas, baris_awal, baris_akhir, potongan) VALUES
+(97, 'possynchttp.go', 72, 75, 'if subtle.ConstantTimeCompare([]byte(got), h.secret) != 1 {'),
+(98, 'possynchttp.go', 142, 143, '_ = conn.QueryRowxContext(context.Background(), "SELECT RELEASE_LOCK(?)", sweepLockName).Scan(&released)'),
+(98, 'possynchttp.go', 221, 221, '_ = conn.QueryRowxContext(ctx, "SELECT RELEASE_LOCK(?)", sweepLockName).Scan(&released)'),
+(99, 'possynchttp.go', 182, 182, 'if stuck, e := h.repo.ListNeedsReview(ctx); e == nil {'),
+(100, 'possynchttp.go', 218, 226, 'if qerr := conn.QueryRowxContext(ctx, "SELECT GET_LOCK(?, 0)", sweepLockName).Scan(&got); qerr == nil {'),
+(101, 'possynchttp.go', 294, 297, 'pushes, err := h.repo.ListPushableForStore(ctx, s, batch)'),
+(101, 'possynchttp.go', 303, 303, 'stuck, _ := h.repo.ListNeedsReview(ctx)'),
+(102, 'cv_stock_service.go', 617, 617, 's.repo.UpdateSessionStatus(ctx, sessionID, model.CVStatusDraft, model.CVStatusCancelled)'),
+(103, 'page.tsx', 181, 181, '{sess.pos_sync_status === "failed" && ('),
+(104, 'cmd/server/main.go', 37, 37, '_ = godotenv.Load()'),
+(105, 'operation_handler.go', 553, 553, 'errors.Is(err, service.ErrCVNotScannable)');
+
+UPDATE bug b JOIN (SELECT bug_id, GROUP_CONCAT(DISTINCT CONCAT(berkas, ':', baris_awal) ORDER BY id SEPARATOR ', ') AS lok
+                   FROM bug_lokasi GROUP BY bug_id) l ON l.bug_id = b.id
+SET b.lokasi = l.lok;
