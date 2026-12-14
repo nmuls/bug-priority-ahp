@@ -10,7 +10,7 @@ PHP 8.1+ (native, tanpa framework) dan MySQL/MariaDB.
 2. Salin folder `ahp-bug-priority` ke `C:\xampp\htdocs\`.
 3. Buka http://localhost/phpmyadmin, pilih tab **Import**, lalu impor berurutan:
    1. `database/schema.sql` (membuat database `ahp_bug_priority` dan tabel)
-   2. `database/seed.sql` (kriteria, skala, perbandingan contoh, dan 101 data bug: 96 dari data olahan + 5 temuan review kode possynchttp)
+   2. `database/seed.sql` (kriteria, skala, perbandingan contoh, dan 115 data bug: 96 dari data olahan + 5 temuan review kode possynchttp + 14 dari bug register CV Stock Management)
 4. Buka http://localhost/ahp-bug-priority. Pada kunjungan pertama, buat akun admin.
 
 Jika user/password MySQL berbeda dari bawaan XAMPP (`root` tanpa password), ubah `config/database.php`.

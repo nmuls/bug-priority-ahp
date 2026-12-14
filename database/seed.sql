@@ -1,4 +1,5 @@
--- Data awal: kriteria, skala, perbandingan contoh, dan 101 bug (96 dari data olahan + 5 temuan review kode)
+-- Data awal: kriteria, skala, perbandingan contoh, dan 115 bug
+-- (96 dari data olahan + 5 temuan review kode + 14 dari bug register CV Stock Management)
 -- Sumber: Pendukung/data_bug_olahan_ahp.xlsx (lembar Data Olahan dan Pedoman)
 -- Jalankan SETELAH schema.sql: mysql -u root ahp_bug_priority < database/seed.sql
 USE ahp_bug_priority;
@@ -138,7 +139,24 @@ INSERT INTO bug (id, kode, judul, status, prioritas_asal) VALUES
 (98, 'B098', 'Kunci GET_LOCK nyangkut di pool bila RELEASE_LOCK gagal', 'BELUM', NULL),
 (99, 'B099', 'Jumlah needs_review jadi 0 setelah putaran timeout', 'BELUM', NULL),
 (100, 'B100', 'Cek status menyebabkan POST possync ditolak 409', 'BELUM', NULL),
-(101, 'B101', 'handlePending menelan error sehingga pending_count terlalu kecil', 'BELUM', NULL);
+(101, 'B101', 'handlePending menelan error sehingga pending_count terlalu kecil', 'BELUM', NULL),
+-- Bug register CV Stock Management (CV_STOCK_BUGS_COL_2026-08.xlsx, 27-29 Agustus 2026).
+-- Severity dan Effort to Fix dari tim; Impact dan Frequency diterjemahkan dari uraian tim ke skala Tabel 3.2.
+-- Severity B107 tercatat "Belum diketahui" di register; sementara diisi Sedang.
+(102, 'B102', 'Sesi needs_review mengunci toko dan vendor sehingga opname tidak bisa diulang', 'BELUM', 'P1'),
+(103, 'B103', 'Frontend menampilkan instruksi salah untuk sesi needs_review', 'BELUM', 'P1'),
+(104, 'B104', 'Berkas .env rusak membuat konfigurasi jatuh ke nilai bawaan tanpa pesan', 'BELUM', 'P2'),
+(105, 'B105', 'Sesi yang sudah ditutup ditampilkan sebagai masalah hak akses', 'BELUM', 'P2'),
+(106, 'B106', '.env.example operation-svc tidak memuat variabel possync dan storeitem', 'BELUM', 'P3'),
+(107, 'B107', '11% sesi opname memuat barang dengan vendor berbeda dari vendor sesi', 'BELUM', 'P3'),
+(108, 'B108', 'OPNAME_WINDOW_ENFORCED dibaca sebelum berkas .env dimuat', 'SELESAI', NULL),
+(109, 'B109', 'Endpoint status possync mengembalikan 500 selama ada needs_review', 'SELESAI', NULL),
+(110, 'B110', 'Tidak ada kelonggaran waktu setelah toko buka', 'SELESAI', NULL),
+(111, 'B111', 'Umur opname diukur dengan jam dinding, bukan jam dagang', 'SELESAI', NULL),
+(112, 'B112', 'Pemindai menyala untuk sesi yang sudah ditolak server', 'SELESAI', NULL),
+(113, 'B113', 'Draft opname hanya bisa dipindai pembuatnya', 'SELESAI', NULL),
+(114, 'B114', 'opname_max_age=0 tidak berarti tanpa batas umur', 'SELESAI', NULL),
+(115, 'B115', 'Nama pembuat draft tidak tampil di riwayat sesi', 'SELESAI', NULL);
 
 INSERT INTO penilaian (bug_id, kriteria_id, skala_id) VALUES
 (1,1,1),(1,2,5),(1,3,10),(1,4,16),
@@ -241,4 +259,18 @@ INSERT INTO penilaian (bug_id, kriteria_id, skala_id) VALUES
 (98,1,2),(98,2,6),(98,3,13),(98,4,16),
 (99,1,3),(99,2,7),(99,3,12),(99,4,15),
 (100,1,3),(100,2,8),(100,3,13),(100,4,17),
-(101,1,4),(101,2,8),(101,3,13),(101,4,15);
+(101,1,4),(101,2,8),(101,3,13),(101,4,15),
+(102,1,1),(102,2,6),(102,3,12),(102,4,17),
+(103,1,2),(103,2,7),(103,3,12),(103,4,16),
+(104,1,2),(104,2,6),(104,3,13),(104,4,16),
+(105,1,3),(105,2,7),(105,3,12),(105,4,16),
+(106,1,3),(106,2,6),(106,3,13),(106,4,16),
+(107,1,3),(107,2,7),(107,3,12),(107,4,17),
+(108,1,1),(108,2,6),(108,3,10),(108,4,16),
+(109,1,2),(109,2,8),(109,3,11),(109,4,16),
+(110,1,2),(110,2,7),(110,3,11),(110,4,17),
+(111,1,2),(111,2,7),(111,3,12),(111,4,17),
+(112,1,2),(112,2,7),(112,3,11),(112,4,16),
+(113,1,3),(113,2,7),(113,3,11),(113,4,16),
+(114,1,3),(114,2,8),(114,3,13),(114,4,16),
+(115,1,4),(115,2,8),(115,3,11),(115,4,16);
